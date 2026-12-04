@@ -25,3 +25,14 @@ countryconfig:
     OPENID_PROVIDER_CLIENT_ID: mock-client_id
     ESIGNET_REDIRECT_URL: http://esignet-mock:20260/authorize
     MOSIP_API_USERINFO_URL: http://mosip-api:2024/esignet/get-oidp-user-info
+  secrets:
+    reference-data-db-secret:
+      - REFERENCE_DATA_DATABASE_URL
+
+postgres_on_deploy:
+  secrets:
+    reference-data-db-secret:
+      - REFERENCE_DATA_POSTGRES_USER
+      - REFERENCE_DATA_POSTGRES_PASSWORD
+      - REFERENCE_DATA_EDITOR_USER
+      - REFERENCE_DATA_EDITOR_PASSWORD
