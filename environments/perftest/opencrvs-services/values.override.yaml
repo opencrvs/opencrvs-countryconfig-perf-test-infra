@@ -5,6 +5,9 @@
 gateway:
   env:
     DISABLE_RATE_LIMIT: "true"
+auth:
+  env:
+    CONFIG_TOKEN_EXPIRY_SECONDS: "604800"
 
 network_policy:
   ingress_mode: deny
