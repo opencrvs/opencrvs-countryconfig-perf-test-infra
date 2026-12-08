@@ -57,7 +57,7 @@ jobs:
     secrets: inherit
 
   deploy:
-    needs: 'github-to-k8s-sync-env'
+    needs: "github-to-k8s-sync-env"
     environment: ${{ inputs.environment }}
     runs-on:
       - self-hosted
@@ -78,16 +78,6 @@ jobs:
           repository: opencrvs/opencrvs-core
           ref: ${{ inputs.core-branch }}
           path: core
-      - name: Install Traefik
-        run: |
-          touch environments/${ENV}/traefik/values.override.yaml
-          kubectl scale deployment traefik --replicas=0 --namespace traefik || true
-          helm upgrade --install traefik oci://ghcr.io/traefik/helm/traefik:${TRAEFIK_CHART_VERSION} \
-            --namespace traefik \
-            --create-namespace \
-            -f environments/${ENV}/traefik/values.yaml \
-            -f environments/${ENV}/traefik/values.override.yaml
-          kubectl scale deployment traefik --replicas=1 --namespace traefik || true
       - name: Apply custom ILM configmaps
         # Namespace must exist first; helm doesn't create it until later in this job.
         run: |
