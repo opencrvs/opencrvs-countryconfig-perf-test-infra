@@ -1,5 +1,5 @@
 image:
-  tag: "34ce089"
+  tag: "2e3fea7"
 
 env:
   K6_ELASTICSEARCH_URL: http://elasticsearch-0.elasticsearch.opencrvs-deps-perftest.svc.cluster.local:9200
