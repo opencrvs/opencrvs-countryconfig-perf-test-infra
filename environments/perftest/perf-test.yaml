@@ -1,7 +1,9 @@
+image:
+  tag: "be0e697"
+
 env:
   K6_ELASTICSEARCH_URL: http://elasticsearch-0.elasticsearch.opencrvs-deps-perftest.svc.cluster.local:9200
   K6_ELASTICSEARCH_USER: elastic
-
 
 k6_env_args:
   GATEWAY_URL: "http://gateway:7070"
