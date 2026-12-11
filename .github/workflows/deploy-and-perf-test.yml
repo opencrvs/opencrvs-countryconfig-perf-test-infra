@@ -14,13 +14,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reset-data:
-    if: vars.MAINTENANCE_MODE != 'true'
+    if: github.event_name == 'workflow_dispatch' || vars.MAINTENANCE_MODE != 'true'
     uses: ./.github/workflows/clear-all-data.yml
     with:
       environment: "perftest"
     secrets: inherit
   build-countryconfig:
-    if: vars.MAINTENANCE_MODE != 'true'
+    if: github.event_name == 'workflow_dispatch' || vars.MAINTENANCE_MODE != 'true'
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -75,7 +75,7 @@ jobs:
     secrets: inherit
   notify:
     needs: perf-test
-    if: always() && vars.MAINTENANCE_MODE != 'true'
+    if: always() && (github.event_name == 'workflow_dispatch' || vars.MAINTENANCE_MODE != 'true')
     runs-on: ubuntu-26.04
     steps:
       - uses: slackapi/slack-github-action@v1.26.0

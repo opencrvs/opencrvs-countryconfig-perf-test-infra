@@ -1,7 +1,9 @@
+image:
+  tag: "56a7d2d"
+
 env:
   K6_ELASTICSEARCH_URL: http://elasticsearch-0.elasticsearch.opencrvs-deps-perftest.svc.cluster.local:9200
   K6_ELASTICSEARCH_USER: elastic
-
 
 k6_env_args:
   GATEWAY_URL: "http://gateway:7070"
@@ -13,3 +15,9 @@ perf_test:
   secrets:
     elasticsearch-admin-user:
       - ELASTIC_PASSWORD:K6_ELASTICSEARCH_PASSWORD
+
+resources:
+  requests:
+    memory: 2Gi
+  limits:
+    memory: 4Gi
