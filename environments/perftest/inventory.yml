@@ -118,9 +118,15 @@ all:
             traefik-role: ingress
             # By default all datastores are deployed to node with role data1
             role: data1
+            opencrvs-role: opencrvs
     workers:
       hosts:
         worker0:
           ansible_host: 10.1.0.4
           labels:
             role: data2
+            opencrvs-role: opencrvs
+        worker1:
+          ansible_host: 10.1.0.5
+          labels:
+            role: k6
