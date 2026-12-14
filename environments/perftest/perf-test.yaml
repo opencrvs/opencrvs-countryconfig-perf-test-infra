@@ -13,3 +13,6 @@ perf_test:
   secrets:
     elasticsearch-admin-user:
       - ELASTIC_PASSWORD:K6_ELASTICSEARCH_PASSWORD
+
+node_selector:
+  role: k6
