@@ -11,7 +11,7 @@ k6_env_args:
   GATEWAY_URL: "http://gateway:7070"
   EVENTS_URL: "http://events:5555"
 
-k6_output: ""
+k6_output: output-elasticsearch
 
 perf_test:
   secrets:
@@ -24,5 +24,11 @@ resources:
   limits:
     memory: 5Gi
 
-node_selector:
+nodeSelector:
   role: k6
+
+tolerations:
+  - key: role
+    operator: Equal
+    value: k6
+    effect: NoSchedule
