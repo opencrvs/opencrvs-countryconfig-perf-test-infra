@@ -22,3 +22,7 @@ metricbeat:
   network_policy:
     egress_mode: full
   custom_ilm_configmap: metricbeat-ilm-config-perftest
+
+elasticsearch:
+  env:
+    ES_JAVA_OPTS: "-Xms4g -Xmx4g"
