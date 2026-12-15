@@ -24,6 +24,9 @@ resources:
   limits:
     memory: 5Gi
 
+node_selector:
+  role: k6
+
 nodeSelector:
   role: k6
 
@@ -31,4 +34,3 @@ tolerations:
   - key: role
     operator: Equal
     value: k6
-    effect: NoSchedule
