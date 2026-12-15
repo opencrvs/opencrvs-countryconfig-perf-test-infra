@@ -1,4 +1,4 @@
 image:
-  tag: "579d5b5"
+  tag: "5662135"
 s3:
   endpoint: http://rustfs-0.rustfs.opencrvs-deps-perftest.svc.cluster.local:3535
