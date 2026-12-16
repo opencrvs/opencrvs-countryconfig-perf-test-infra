@@ -35,34 +35,35 @@ jobs:
             echo "or there is in-progress deployment"
             exit 1
           fi
-          
+
           DEPLOYED_VERSION=$(helm list -n ${namespace} -o json | jq -r '.[] | select(.name=="opencrvs") | .chart' | sed 's/opencrvs-services-//')
-          
+
           if [ -z "$DEPLOYED_VERSION" ]; then
             echo "❌ Error: Could not determine deployed version"
             exit 1
           fi
-          
+
           echo "version=$DEPLOYED_VERSION" >> $GITHUB_OUTPUT
           echo "📊 Using deployed Helm chart version: $DEPLOYED_VERSION"
       - name: Get helm release values
         id: get-values
         run: |
-            helm get values opencrvs -n ${namespace} -ojson > /tmp/${namespace}.json
-            echo "values-file=/tmp/${namespace}.json" >> $GITHUB_OUTPUT
+          helm get values opencrvs -n ${namespace} -ojson > /tmp/${namespace}.json
+          echo "values-file=/tmp/${namespace}.json" >> $GITHUB_OUTPUT
       - name: Create job elasticsearch-reindex from helm template and apply it
         run: |
-            kubectl delete job -n ${namespace} --ignore-not-found=true elasticsearch-reindex
-            echo "Templating with version: ${{ steps.helm-version.outputs.version }}"
-            helm template \
-              --version ${{ steps.helm-version.outputs.version }} \
-              --values ${{ steps.get-values.outputs.values-file }} \
-              --namespace ${namespace} \
-              --set elasticsearch.reindex_enabled=true \
-              --show-only templates/elasticsearch-reindex-job.yaml \
-              oci://ghcr.io/opencrvs/opencrvs-services \
-              | kubectl apply --wait -n ${namespace} -f -
-            echo "✅ Elasticsearch reindex job created successfully"
+          kubectl delete job -n ${namespace} --ignore-not-found=true elasticsearch-reindex
+          echo "Templating with version: ${{ steps.helm-version.outputs.version }}"
+          helm template \
+            opencrvs \
+            --version ${{ steps.helm-version.outputs.version }} \
+            --values ${{ steps.get-values.outputs.values-file }} \
+            --namespace ${namespace} \
+            --set elasticsearch.reindex_enabled=true \
+            --show-only templates/elasticsearch-reindex-job.yaml \
+            oci://ghcr.io/opencrvs/opencrvs-services \
+            | kubectl apply --wait -n ${namespace} -f -
+          echo "✅ Elasticsearch reindex job created successfully"
       - name: Checking elasticsearch-reindex job status
         run: |
           while true; do

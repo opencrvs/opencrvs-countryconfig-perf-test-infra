@@ -1,7 +1,11 @@
+image:
+  tag: "6cc5a67"
+
 env:
   K6_ELASTICSEARCH_URL: http://elasticsearch-0.elasticsearch.opencrvs-deps-perftest.svc.cluster.local:9200
   K6_ELASTICSEARCH_USER: elastic
-
+  K6_COMPATIBILITY_MODE: base
+  GOMEMLIMIT: "5000MiB"
 
 k6_env_args:
   GATEWAY_URL: "http://gateway:7070"
@@ -14,5 +18,19 @@ perf_test:
     elasticsearch-admin-user:
       - ELASTIC_PASSWORD:K6_ELASTICSEARCH_PASSWORD
 
+resources:
+  requests:
+    memory: 2Gi
+  limits:
+    memory: 6Gi
+
 node_selector:
   role: k6
+
+nodeSelector:
+  role: k6
+
+tolerations:
+  - key: role
+    operator: Equal
+    value: k6

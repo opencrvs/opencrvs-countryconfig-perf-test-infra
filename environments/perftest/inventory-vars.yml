@@ -1,0 +1,5 @@
+#The worker disks are small (40 GB)
+eviction_soft_nodefs: "8Gi"
+eviction_soft_imagefs: "8Gi"
+eviction_hard_nodefs: "4Gi"
+eviction_hard_imagefs: "4Gi"
