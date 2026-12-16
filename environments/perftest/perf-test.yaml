@@ -1,6 +1,3 @@
-image:
-  tag: "6cc5a67"
-
 env:
   K6_ELASTICSEARCH_URL: http://elasticsearch-0.elasticsearch.opencrvs-deps-perftest.svc.cluster.local:9200
   K6_ELASTICSEARCH_USER: elastic
