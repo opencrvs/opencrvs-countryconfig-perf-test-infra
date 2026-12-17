@@ -7,6 +7,9 @@ on:
         type: string
       environment:
         type: string
+      kibana_charts:
+        type: boolean
+        default: false
     outputs:
       summary:
         value: ${{ jobs.deploy.outputs.summary }}
@@ -29,6 +32,10 @@ on:
         type: choice
         options:
           - "perftest"
+      kibana_charts:
+        description: "Send the measurements to Kibana"
+        type: boolean
+        default: true
 
 env:
   # Assuming chart version matches core image tag
@@ -56,7 +63,8 @@ jobs:
             -f environments/${ENV}/perf-test.yaml \
             --timeout 15m \
             --namespace "opencrvs-${ENV}" \
-            --set k6_script=${{ inputs.scenario }}
+            --set k6_script=${{ inputs.scenario }} \
+            --set k6_output=${{ inputs.kibana_charts && 'output-elasticsearch' || '' }}
       - name: Stream job logs
         run: |
           stern -n "opencrvs-${ENV}" \
